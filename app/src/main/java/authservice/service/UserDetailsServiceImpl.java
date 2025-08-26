@@ -1,6 +1,7 @@
 package authservice.service;
 
 import authservice.entities.UserInfo;
+import authservice.eventProducer.UserInfoProducer;
 import authservice.model.UserInfoDto;
 import authservice.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -47,6 +48,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
      */
     @Autowired
     private final PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private final UserInfoProducer userInfoProducer;
 
     /**
      * Logger to track important events and errors for debugging and monitoring.
@@ -119,7 +123,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 new UserInfo(userId, userInfoDto.getUsername(), userInfoDto.getPassword(), new HashSet<>())
         );
 
-        // (Future improvement) -> push event to a queue for async notifications/audits
+        userInfoProducer.sendEventToKafka(userInfoDto);
         return true;
     }
 }

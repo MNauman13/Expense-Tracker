@@ -3,6 +3,9 @@ package authservice.model;
 import authservice.entities.UserInfo;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 // =============================
 // UserInfoDto (Data Transfer Object)
@@ -29,6 +32,9 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 // JSON output:   { "last_name": "Smith" }
 //
 @JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class UserInfoDto extends UserInfo {
 
     // -----------------------------
